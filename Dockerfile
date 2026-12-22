@@ -1,4 +1,5 @@
+
+FROM mwader/static-ffmpeg:latest AS ffmpeg
 FROM n8nio/n8n:latest
-USER root
-RUN apt-get update && apt-get install -y ffmpeg && rm -rf /var/lib/apt/lists/*
-USER node
+COPY --from=ffmpeg /ffmpeg /usr/local/bin/
+COPY --from=ffmpeg /ffprobe /usr/local/bin/
